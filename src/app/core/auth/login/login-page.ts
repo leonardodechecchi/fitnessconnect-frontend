@@ -41,6 +41,6 @@ export class LoginPage {
     this.#authApi
       .login(this.loginForm.getRawValue())
       .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe(() => this.#router.navigate(['/']));
+      .subscribe(() => this.#router.navigate(['/trainers']));
   }
 }
