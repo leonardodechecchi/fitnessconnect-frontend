@@ -1,5 +1,8 @@
 import { components, paths } from '../../shared/api/types';
 
+export type GetMeResponse =
+  paths['/auth/me']['get']['responses']['200']['content']['application/json'];
+
 export type LoginInput = components['schemas']['Login Input'];
 
 export type LoginResponse =

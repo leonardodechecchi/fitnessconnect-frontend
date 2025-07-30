@@ -1,0 +1,13 @@
+<p-menubar>
+  <ng-template #end>
+    <div class="flex items-center gap-4">
+      @if (currentUser(); as currentUser) {
+        <p-avatar
+          class="cursor-pointer"
+          shape="circle"
+          [image]="currentUser.profilePictureUrl"
+        />
+      }
+    </div>
+  </ng-template>
+</p-menubar>
