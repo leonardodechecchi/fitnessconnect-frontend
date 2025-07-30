@@ -1,0 +1,55 @@
+<div class="min-h-screen flex items-center justify-center p-4">
+  <p-card class="max-w-md w-full">
+    <form [formGroup]="loginForm">
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
+          <label for="email-control">Email</label>
+          <input
+            id="email-control"
+            type="email"
+            placeholder="Enter your email"
+            [formControl]="loginForm.controls.email"
+            pInputText
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="password-control">Password</label>
+          <input
+            id="password-control"
+            type="password"
+            placeholder="Enter your password"
+            [formControl]="loginForm.controls.password"
+            pInputText
+          />
+        </div>
+
+        <p-button
+          icon="pi pi-sign-in"
+          label="Login"
+          [disabled]="!loginForm.valid"
+          [loading]="isLoading()"
+          fluid
+          (onClick)="performLogin()"
+        />
+      </div>
+    </form>
+
+    <p-divider>Or</p-divider>
+
+    <div class="flex flex-col gap-4">
+      <p-button
+        icon="pi pi-google"
+        label="Login with Google"
+        outlined="true"
+        fluid
+      />
+      <p-button
+        icon="pi pi-facebook"
+        label="Login with Facebook"
+        outlined="true"
+        fluid
+      />
+    </div>
+  </p-card>
+</div>

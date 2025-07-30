@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
 
 @font-face {
   font-family: "Manrope";
