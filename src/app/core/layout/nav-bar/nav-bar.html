@@ -1,3 +1,5 @@
+<p-menu #menu popup="true" [model]="menuItems" />
+
 <p-menubar>
   <ng-template #end>
     <div class="flex items-center gap-4">
@@ -6,6 +8,7 @@
           class="cursor-pointer"
           shape="circle"
           [image]="currentUser.profilePictureUrl"
+          (click)="menu.toggle($event)"
         />
       }
     </div>

@@ -1,6 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { GetMeResponse, LoginInput, LoginResponse } from './auth-types';
+import {
+  GetMeResponse,
+  LoginInput,
+  LoginResponse,
+  LogoutResponse,
+} from './auth-types';
 
 @Injectable({ providedIn: 'root' })
 export class AuthApi {
@@ -14,5 +19,9 @@ export class AuthApi {
 
   login(input: LoginInput) {
     return this.#http.post<LoginResponse>(`${this.#baseUrl}/login`, input);
+  }
+
+  logout() {
+    return this.#http.post<LogoutResponse>(`${this.#baseUrl}/logout`, {});
   }
 }
