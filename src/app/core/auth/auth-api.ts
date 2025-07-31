@@ -9,14 +9,10 @@ export class AuthApi {
   #baseUrl = 'http://localhost:3000/auth';
 
   getMe() {
-    return this.#http.get<GetMeResponse>(`${this.#baseUrl}/me`, {
-      withCredentials: true,
-    });
+    return this.#http.get<GetMeResponse>(`${this.#baseUrl}/me`);
   }
 
   login(input: LoginInput) {
-    return this.#http.post<LoginResponse>(`${this.#baseUrl}/login`, input, {
-      withCredentials: true,
-    });
+    return this.#http.post<LoginResponse>(`${this.#baseUrl}/login`, input);
   }
 }
