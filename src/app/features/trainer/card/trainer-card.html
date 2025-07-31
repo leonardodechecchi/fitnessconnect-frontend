@@ -5,7 +5,14 @@
   }"
 >
   <ng-template #header>
-    <img class="w-full rounded-t-lg" [src]="trainer().user.profilePictureUrl" />
+    @if (trainer().user.profilePictureUrl; as profilePictureUrl) {
+      <img
+        class="w-full rounded-t-lg"
+        [ngSrc]="profilePictureUrl"
+        width="100"
+        height="100"
+      />
+    }
   </ng-template>
 
   <ng-template #title>
