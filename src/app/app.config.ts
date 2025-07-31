@@ -11,7 +11,20 @@ import Lara from '@primeuix/themes/lara';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 
-const AppPreset = definePreset(Lara, {});
+const AppPreset = definePreset(Lara, {
+  components: {
+    menubar: {
+      css: () =>
+        `.p-menubar {
+            background-color: white;
+            border-radius: 0;
+            border: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05)
+          }
+        `,
+    },
+  },
+});
 
 export const appConfig: ApplicationConfig = {
   providers: [

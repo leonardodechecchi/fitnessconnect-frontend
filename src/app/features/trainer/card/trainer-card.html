@@ -1,1 +1,14 @@
-<p-card></p-card>
+<p-card
+  [ngClass]="{
+    'hover:-translate-y-1 hover:shadow-lg! transition-all duration-300':
+      scale(),
+  }"
+>
+  <ng-template #header>
+    <img class="w-full rounded-t-lg" [src]="trainer().user.profilePictureUrl" />
+  </ng-template>
+
+  <ng-template #title>
+    {{ trainer().user.fullName }}
+  </ng-template>
+</p-card>
