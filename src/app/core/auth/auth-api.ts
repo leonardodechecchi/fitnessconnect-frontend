@@ -5,6 +5,7 @@ import {
   LoginInput,
   LoginResponse,
   LogoutResponse,
+  RefreshTokenResponse,
 } from './auth-types';
 
 @Injectable({ providedIn: 'root' })
@@ -23,5 +24,12 @@ export class AuthApi {
 
   logout() {
     return this.#http.post<LogoutResponse>(`${this.#baseUrl}/logout`, {});
+  }
+
+  refreshToken() {
+    return this.#http.post<RefreshTokenResponse>(
+      `${this.#baseUrl}/refresh`,
+      {},
+    );
   }
 }

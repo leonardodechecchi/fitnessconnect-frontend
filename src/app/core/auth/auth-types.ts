@@ -10,3 +10,6 @@ export type LoginResponse =
 
 export type LogoutResponse =
   paths['/auth/logout']['post']['responses']['200']['content']['application/json'];
+
+export type RefreshTokenResponse =
+  paths['/auth/register']['post']['responses']['200']['content']['application/json'];

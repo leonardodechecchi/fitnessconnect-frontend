@@ -11,6 +11,7 @@ import Lara from '@primeuix/themes/lara';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 import { credentialInterceptor } from './core/interceptors/credentials-interceptor';
+import { refreshInterceptor } from './core/interceptors/refresh-interceptor';
 
 const AppPreset = definePreset(Lara, {
   components: {
@@ -31,7 +32,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withInterceptors([credentialInterceptor])),
+    provideHttpClient(
+      withInterceptors([credentialInterceptor, refreshInterceptor]),
+    ),
     provideRouter(routes, withComponentInputBinding()),
     provideAnimationsAsync(),
     providePrimeNG({
