@@ -1,0 +1,34 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-2">
+    <label for="slot-picker">Select a date</label>
+    <p-datepicker
+      id="slot-picker"
+      showIcon="true"
+      iconDisplay="input"
+      dateFormat="dd/mm/yy"
+      [(ngModel)]="date"
+    />
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+    @for (slot of slots(); track slot.id) {
+      <button
+        type="button"
+        class="rounded-xl p-4 border cursor-pointer transition-all duration-200"
+        [ngClass]="{
+          'border-primary-500 bg-primary-50 text-primary-700 shadow-sm':
+            slot.selected,
+          'border-gray-200 hover:border-primary-300 hover:bg-gray-50':
+            !slot.selected,
+        }"
+        (click)="selectSlot(slot.id)"
+      >
+        <div class="text-center">
+          {{ slot.start | date: "HH:mm" }} - {{ slot.end | date: "HH:mm" }}
+        </div>
+      </button>
+    }
+  </div>
+
+  <p-button label="Book Session" [disabled]="!selectedSlot()" />
+</div>

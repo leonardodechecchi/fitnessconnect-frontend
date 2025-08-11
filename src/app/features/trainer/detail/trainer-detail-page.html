@@ -6,6 +6,11 @@
           <ng-template #title>Bio</ng-template>
           <p>{{ trainer.bio }}</p>
         </p-card>
+
+        <p-card>
+          <ng-template #title>Book a Session</ng-template>
+          <app-trainer-slot-selector [trainerId]="trainer.user.id" />
+        </p-card>
       }
     </div>
 

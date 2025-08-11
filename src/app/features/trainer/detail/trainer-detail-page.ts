@@ -3,12 +3,13 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Card } from 'primeng/card';
 import { map, switchMap } from 'rxjs';
 import { TrainerCard } from '../card/trainer-card';
+import { TrainerSlotSelector } from '../slot-selector/trainer-slot-selector';
 import { TrainerApi } from '../trainer-api';
 
 @Component({
   selector: 'app-trainer-detail-page',
   templateUrl: './trainer-detail-page.html',
-  imports: [TrainerCard, Card],
+  imports: [TrainerCard, Card, TrainerSlotSelector],
 })
 export class TrainerDetailPage {
   #trainerApi = inject(TrainerApi);
