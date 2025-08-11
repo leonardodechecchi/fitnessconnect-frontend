@@ -16,6 +16,12 @@
   </ng-template>
 
   <ng-template #title>
-    {{ trainer().user.fullName }}
+    <h2 class="text-center">
+      {{ trainer().user.fullName }}
+    </h2>
   </ng-template>
+
+  @if (addToWishlist()) {
+    <p-button icon="pi pi-heart" label="Add to wishlist" fluid />
+  }
 </p-card>
