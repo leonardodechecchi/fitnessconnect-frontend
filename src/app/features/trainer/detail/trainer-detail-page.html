@@ -1,6 +1,14 @@
 <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 xl:px-12">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-    <div class="lg:col-span-2 space-y-6">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+    <div class="space-y-6">
+      @if (trainer(); as trainer) {
+        <div class="sm:col-span-2">
+          <app-trainer-card [trainer]="trainer" />
+        </div>
+      }
+    </div>
+
+    <div class="space-y-6 md:col-span-2">
       @if (trainer(); as trainer) {
         <p-card>
           <ng-template #title>Bio</ng-template>
@@ -11,14 +19,6 @@
           <ng-template #title>Book a Session</ng-template>
           <app-trainer-slot-selector [trainerId]="trainer.user.id" />
         </p-card>
-      }
-    </div>
-
-    <div class="space-y-6">
-      @if (trainer(); as trainer) {
-        <div class="sm:col-span-2">
-          <app-trainer-card [trainer]="trainer" />
-        </div>
       }
     </div>
   </div>

@@ -1,17 +1,11 @@
 import { DatePipe, NgClass } from '@angular/common';
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  signal,
-} from '@angular/core';
+import { Component, inject, input, linkedSignal, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { DateTime } from 'luxon';
 import { Button } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
+import { Divider } from 'primeng/divider';
 import { combineLatest, map, switchMap } from 'rxjs';
 import { TrainerApi } from '../trainer-api';
 import { toTrainerSlot } from '../trainer.utils';
@@ -19,7 +13,7 @@ import { toTrainerSlot } from '../trainer.utils';
 @Component({
   selector: 'app-trainer-slot-selector',
   templateUrl: './trainer-slot-selector.html',
-  imports: [FormsModule, DatePicker, DatePipe, NgClass, Button],
+  imports: [FormsModule, DatePicker, DatePipe, NgClass, Button, Divider],
 })
 export class TrainerSlotSelector {
   #trainerApi = inject(TrainerApi);
@@ -41,7 +35,7 @@ export class TrainerSlotSelector {
   );
 
   slots = linkedSignal(() => this.#slots());
-  selectedSlot = computed(() => this.slots().find((slot) => slot.selected));
+  selectedSlot = linkedSignal(() => this.slots().find((slot) => slot.selected));
 
   selectSlot(slotId: number) {
     const updatedSlots = this.slots().map((slot) =>
@@ -51,5 +45,12 @@ export class TrainerSlotSelector {
     );
 
     this.slots.set(updatedSlots);
+  }
+
+  clearSelection() {
+    this.slots.update((slots) =>
+      slots.map((slot) => ({ ...slot, selected: false })),
+    );
+    this.selectedSlot.set(undefined);
   }
 }

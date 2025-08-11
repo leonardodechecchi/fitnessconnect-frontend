@@ -1,34 +1,75 @@
-<div class="flex flex-col gap-6">
-  <div class="flex flex-col gap-2">
-    <label for="slot-picker">Select a date</label>
-    <p-datepicker
-      id="slot-picker"
-      showIcon="true"
-      iconDisplay="input"
-      dateFormat="dd/mm/yy"
-      [(ngModel)]="date"
-    />
-  </div>
+<div class="flex flex-col gap-4">
+  <p-datepicker
+    [(ngModel)]="date"
+    showIcon="true"
+    iconDisplay="input"
+    dateFormat="dd/mm/yy"
+    fluid
+  />
 
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+  <div
+    class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+  >
     @for (slot of slots(); track slot.id) {
       <button
         type="button"
-        class="rounded-xl p-4 border cursor-pointer transition-all duration-200"
+        class="p-4 border border-gray-300 rounded-lg cursor-pointer transition-colors duration-200"
         [ngClass]="{
-          'border-primary-500 bg-primary-50 text-primary-700 shadow-sm':
-            slot.selected,
-          'border-gray-200 hover:border-primary-300 hover:bg-gray-50':
-            !slot.selected,
+          'bg-primary-50 border-primary-600 text-primary-600': slot.selected,
+          'hover:bg-gray-50': !slot.selected,
         }"
         (click)="selectSlot(slot.id)"
       >
         <div class="text-center">
-          {{ slot.start | date: "HH:mm" }} - {{ slot.end | date: "HH:mm" }}
+          {{ slot.start | date: "HH:mm" }} -
+          {{ slot.end | date: "HH:mm" }}
         </div>
       </button>
+    } @empty {
+      <!-- TODO: finish -->
+      <div class="flex flex-col text-center col-span-full gap-2">
+        <i class="pi pi-clock" style="font-size: 2.5rem"></i>
+        <span class="text-sm">No available time slots</span>
+      </div>
     }
   </div>
 
-  <p-button label="Book Session" [disabled]="!selectedSlot()" />
+  @if (selectedSlot(); as slot) {
+    <p-divider />
+    <div class="flex flex-col gap-4">
+      <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+        <div class="mb-3">
+          <span>Session Summary</span>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between">
+            <span>Date:</span>
+            <span>{{ date() | date: "fullDate" }}</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Time:</span>
+            <span>
+              {{ slot.start | date: "HH:mm" }} -
+              {{ slot.end | date: "HH:mm" }}
+            </span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Duration:</span>
+            <span>60 minutes</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <p-button
+          label="Cancel"
+          variant="text"
+          severity="secondary"
+          (onClick)="clearSelection()"
+        />
+        <p-button label="Book" />
+      </div>
+    </div>
+  }
 </div>
