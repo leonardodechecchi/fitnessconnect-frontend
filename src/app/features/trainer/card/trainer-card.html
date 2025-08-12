@@ -1,3 +1,8 @@
+<app-add-to-wishlist-modal
+  [(visible)]="visible"
+  [trainerId]="trainer().user.id"
+/>
+
 <p-card
   [ngClass]="{
     'hover:-translate-y-1 hover:shadow-lg! transition-all duration-300':
@@ -22,6 +27,11 @@
   </ng-template>
 
   @if (addToWishlist()) {
-    <p-button icon="pi pi-heart" label="Add to wishlist" fluid />
+    <p-button
+      icon="pi pi-heart"
+      label="Add to wishlist"
+      fluid
+      (onClick)="toggleDialog()"
+    />
   }
 </p-card>

@@ -1,0 +1,54 @@
+<p-dialog
+  [header]="isCreatingNew() ? 'Create new wishlist' : 'Add to wishlist'"
+  modal="true"
+  draggable="false"
+  dismissableMask="true"
+  [style]="{ width: '40vw' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+  [(visible)]="visible"
+  (onHide)="isCreatingNew.set(false)"
+>
+  @if (!isCreatingNew()) {
+    <div class="space-y-4">
+      @for (wishlist of wishlists(); track wishlist.id) {
+        <div
+          class="p-4 border border-gray-300 rounded-lg cursor-pointer"
+          (click)="addToWishlist(wishlist.id)"
+        >
+          <p>{{ wishlist.name }}</p>
+        </div>
+      }
+    </div>
+
+    <p-divider>Or</p-divider>
+
+    <div class="flex gap-4">
+      <p-button label="Create new wishlist" (onClick)="toggleCreateNew()" />
+    </div>
+  } @else {
+    <div class="w-full space-y-6 py-2">
+      <input
+        type="text"
+        placeholder="Name"
+        [formControl]="wishlistName"
+        pInputText
+        fluid
+      />
+    </div>
+    <ng-template #footer>
+      <div class="flex flex-end gap-2">
+        <p-button
+          label="Cancel"
+          text="true"
+          severity="secondary"
+          (onClick)="toggleCreateNew()"
+        />
+        <p-button
+          label="Create"
+          [disabled]="!wishlistName.valid"
+          (onClick)="createWishlist()"
+        />
+      </div>
+    </ng-template>
+  }
+</p-dialog>
