@@ -21,7 +21,8 @@ const AppPreset = definePreset(Lara, {
             background-color: white;
             border-radius: 0;
             border: 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05)
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            height: 4rem;
           }
         `,
     },
