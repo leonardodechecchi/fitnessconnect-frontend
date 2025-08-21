@@ -1,5 +1,5 @@
 <div class="min-h-screen flex items-center justify-center p-4">
-  <p-card class="max-w-md w-full">
+  <p-card class="max-w-md w-full" header="Login">
     <form [formGroup]="loginForm" (ngSubmit)="performLogin()">
       <div class="flex flex-col gap-4">
         <div class="flex flex-col gap-2">
@@ -42,12 +42,14 @@
         icon="pi pi-google"
         label="Login with Google"
         outlined="true"
+        severity="danger"
         fluid
       />
       <p-button
         icon="pi pi-facebook"
         label="Login with Facebook"
         outlined="true"
+        severity="info"
         fluid
       />
     </div>
