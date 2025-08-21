@@ -5,7 +5,11 @@
     <div class="space-y-6">
       @if (trainer(); as trainer) {
         <div class="sm:col-span-2">
-          <app-trainer-card [trainer]="trainer" [addToWishlist]="true" />
+          <app-trainer-card
+            [trainer]="trainer"
+            [addToWishlist]="true"
+            [contactTrainer]="true"
+          />
         </div>
       }
     </div>

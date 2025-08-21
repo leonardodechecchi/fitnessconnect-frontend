@@ -26,12 +26,24 @@
     </h2>
   </ng-template>
 
-  @if (addToWishlist()) {
-    <p-button
-      icon="pi pi-heart"
-      label="Add to wishlist"
-      fluid
-      (onClick)="toggleDialog()"
-    />
-  }
+  <div class="flex flex-col gap-3">
+    @if (addToWishlist()) {
+      <p-button
+        icon="pi pi-heart"
+        label="Add to wishlist"
+        fluid
+        (onClick)="toggleDialog()"
+      />
+    }
+
+    @if (contactTrainer()) {
+      <p-button
+        icon="pi pi-send"
+        label="Contact trainer"
+        outlined="true"
+        fluid
+        (onClick)="createTrainerChat()"
+      />
+    }
+  </div>
 </p-card>

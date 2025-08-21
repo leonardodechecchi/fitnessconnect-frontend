@@ -19,6 +19,11 @@ export class NavBar {
 
   menuItems: MenuItem[] = [
     {
+      icon: 'pi pi-comments',
+      label: 'Chats',
+      command: () => this.#router.navigate(['/chats']),
+    },
+    {
       icon: 'pi pi-sign-out',
       label: 'Logout',
       command: () =>

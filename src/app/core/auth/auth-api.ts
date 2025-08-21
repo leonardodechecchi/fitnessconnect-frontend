@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { switchMap, tap } from 'rxjs';
+import { AuthStore } from './auth-store';
 import {
   GetMeResponse,
   LoginInput,
@@ -11,6 +13,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class AuthApi {
   #http = inject(HttpClient);
+  #authStore = inject(AuthStore);
 
   #baseUrl = 'http://localhost:3000/auth';
 
@@ -19,7 +22,15 @@ export class AuthApi {
   }
 
   login(input: LoginInput) {
-    return this.#http.post<LoginResponse>(`${this.#baseUrl}/login`, input);
+    return this.#http
+      .post<LoginResponse>(`${this.#baseUrl}/login`, input)
+      .pipe(
+        switchMap(() =>
+          this.getMe().pipe(
+            tap((response) => this.#authStore.setCurrentUser(response.data)),
+          ),
+        ),
+      );
   }
 
   logout() {

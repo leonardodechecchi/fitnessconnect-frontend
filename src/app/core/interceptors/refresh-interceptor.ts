@@ -22,8 +22,6 @@ export const refreshInterceptor: HttpInterceptorFn = (req, next) => {
       const isUnauthorized = err.status === 401;
       const isTokenExpired = err.error.code === 'TOKEN_EXPIRED';
 
-      console.log(authStore.isTokenRefreshing$.value);
-
       if (isUnauthorized && isTokenExpired) {
         /**
          * If we're not refreshing a token, refresh it
