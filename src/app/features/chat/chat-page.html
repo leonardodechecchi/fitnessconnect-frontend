@@ -1,4 +1,4 @@
-<div class="h-screen p-8">
+<!-- <div class="h-screen p-8">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full">
     <p-card class="col-span-1">
       <div class="flex flex-col gap-2 items-center justify-center p-6">
@@ -12,7 +12,7 @@
 
       <div class="flex flex-col gap-4">
         @for (chat of chats(); track chat.id) {
-          <app-chat-item [chat]="chat" (changeChat)="changeChat(chat.id)" />
+            <app-chat-item [chat]="chat" (changeChat)="navigateToChat(chat.id)" />
         } @empty {
           <div class="items-center justify-center">
             <p class="text-center">No chats found</p>
@@ -24,5 +24,85 @@
     <div class="col-span-2">
       <router-outlet />
     </div>
+  </div>
+</div> -->
+
+<div class="h-screen flex gap-4 p-4">
+  <div class="w-80 rounded-xl p-4 border border-gray-200">
+    <div class="flex flex-col gap-4">
+      @for (chat of chats(); track chat.id) {
+        <app-chat-item [chat]="chat" (changeChat)="navigateToChat(chat.id)" />
+      }
+    </div>
+  </div>
+  <div class="flex-1 flex flex-col gap-4 rounded-xl p-4 border border-gray-200">
+    <router-outlet />
+
+    <!-- <div class="flex-1 overflow-y-auto space-y-3 pr-2">
+      <div class="rounded-xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+      <div class="rounded-2xl p-4 border border-gray-200">
+        <p>Messaggio</p>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <input type="text" placeholder="Type something..." pInputText fluid />
+      <p-button icon="pi pi-send" label="Send" />
+    </div> -->
   </div>
 </div>

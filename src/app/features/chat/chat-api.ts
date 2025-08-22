@@ -3,6 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import {
   CreateChatInput,
   CreateChatResponse,
+  GetChatMessagesPath,
+  GetChatMessagesResponse,
   GetChatPath,
   GetChatResponse,
   GetChatsQuery,
@@ -25,5 +27,11 @@ export class ChatApi {
 
   getChat(path: GetChatPath) {
     return this.#http.get<GetChatResponse>(`${this.#baseUrl}/${path.chatId}`);
+  }
+
+  getChatMessages(path: GetChatMessagesPath) {
+    return this.#http.get<GetChatMessagesResponse>(
+      `${this.#baseUrl}/${path.chatId}/messages`,
+    );
   }
 }

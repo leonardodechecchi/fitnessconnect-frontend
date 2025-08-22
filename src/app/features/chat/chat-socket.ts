@@ -1,27 +1,31 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 
 @Injectable({ providedIn: 'root' })
 export class ChatSocket {
   #socket: Socket;
 
-  #messages$: BehaviorSubject<string>;
-  messages$: Observable<string>;
+  messages = signal<{ content: string; chatId: string }[]>([]);
 
   constructor() {
-    this.#socket = io('http://localhost:3000/chats', { autoConnect: false });
-    this.#messages$ = new BehaviorSubject('');
-    this.messages$ = this.#messages$.asObservable();
+    this.#socket = io('http://localhost:3000/chats', {
+      autoConnect: false,
+      withCredentials: true,
+    });
 
-    this.#socket.on('chatMessage', (message: string) =>
-      this.#messages$.next(message),
+    this.#socket.on(
+      'chatMessage',
+      (data: { content: string; chatId: string }) =>
+        this.messages.update((current) => [...current, data]),
     );
-
     this.#socket.on('connect_error', (err) => console.error(err));
   }
 
-  sendMessage(message: string) {
-    this.#socket.emit('chatMessage', message);
+  connect() {
+    this.#socket.connect();
+  }
+
+  sendMessage(data: { content: string; chatId: string }) {
+    this.#socket.emit('chatMessage', data);
   }
 }
